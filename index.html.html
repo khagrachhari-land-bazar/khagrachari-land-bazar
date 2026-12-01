@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123d2b">
+<title>খাগড়াছড়ি ভূমি বাজার</title>
+<style>
+:root{--green:#174b35;--green2:#236746;--lime:#d9edc8;--ink:#17251d;--muted:#68766e;--line:#e4eae5;--bg:#f6f8f5;--white:#fff;--gold:#e8b64c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1160px,92%);margin:auto}
+header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--green);font-size:19px}.logo{width:40px;height:40px;border-radius:13px;background:var(--green);display:grid;place-items:center;color:white;font-size:22px}
+.navlinks{display:flex;gap:22px;color:#536158;font-size:14px}.navlinks a:hover{color:var(--green)}.btn{border:0;border-radius:11px;padding:11px 17px;background:var(--green);color:white;font-weight:700;cursor:pointer}.btn:hover{background:var(--green2)}.btn.light{background:#edf4ed;color:var(--green)}.btn.outline{background:white;color:var(--green);border:1px solid #cbd9ce}
+.hero{background:linear-gradient(115deg,rgba(11,48,31,.92),rgba(24,79,52,.78)),url('https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1800&q=85') center/cover;color:white;padding:66px 0 58px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:36px}.eyebrow{display:inline-block;background:#ffffff20;border:1px solid #ffffff45;border-radius:30px;padding:6px 12px;font-size:13px}.hero h1{font-size:clamp(30px,5vw,50px);line-height:1.2;margin:18px 0 12px}.hero p{color:#e2eee5;max-width:590px;margin:0 0 24px}.hero-card{background:#ffffff12;border:1px solid #ffffff40;border-radius:20px;padding:22px;backdrop-filter:blur(6px)}.hero-card strong{font-size:28px;display:block}.hero-card small{color:#e2eee5}.stats{display:flex;gap:25px;flex-wrap:wrap;margin-top:28px}.stats b{display:block;font-size:21px}.stats span{font-size:12px;color:#dce9df}
+section{padding:42px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:14px}.filters{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;box-shadow:0 8px 28px #173e2810}
+.field label{display:block;font-size:12px;font-weight:700;color:#536158;margin:0 0 6px}.field input,.field select,.field textarea{width:100%;border:1px solid #dce5de;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green)}.filter-actions{display:flex;align-items:end;gap:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.chip{padding:7px 13px;border:1px solid var(--line);border-radius:30px;background:white;font-size:13px;cursor:pointer}.chip.active,.chip:hover{background:var(--lime);border-color:#b8d4ac;color:var(--green)}
+.listing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #183c2512}.photo{height:185px;position:relative;background:#dce7dd}.photo img{width:100%;height:100%;object-fit:cover;display:block}.tag{position:absolute;top:12px;left:12px;background:#fff;padding:5px 10px;border-radius:30px;font-size:11px;font-weight:700;color:var(--green)}.card-body{padding:16px}.card h3{margin:0 0 7px;font-size:17px}.location{font-size:12px;color:var(--muted)}.facts{display:flex;gap:14px;margin:14px 0;color:#4f5d54;font-size:12px}.price{font-size:20px;font-weight:800;color:var(--green)}.card-foot{border-top:1px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.empty{grid-column:1/-1;background:white;border:1px dashed #cbd9ce;border-radius:15px;padding:35px;text-align:center;color:var(--muted)}
+.cta{background:#eaf2e8;border-radius:20px;padding:27px;display:flex;justify-content:space-between;align-items:center;gap:20px}.cta h2{margin:0 0 5px}.cta p{margin:0;color:var(--muted);font-size:14px}
+footer{background:#123d2b;color:#dce9df;padding:35px 0;margin-top:20px}.footer-grid{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.footer-grid p{font-size:13px;color:#b9cbbf;max-width:450px}.notice{font-size:12px;color:#b9cbbf}
+.modal{display:none;position:fixed;inset:0;background:#10231999;z-index:30;padding:18px;overflow:auto}.modal.show{display:grid;place-items:center}.modal-box{background:white;width:min(620px,100%);border-radius:18px;padding:23px;max-height:92vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modal-head h2{margin:0}.close{border:0;background:#edf3ee;border-radius:9px;padding:7px 11px;cursor:pointer}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}.form-note{background:#f0f6ee;border-radius:10px;padding:11px;font-size:12px;color:#42604b;margin:12px 0}.admin-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.admin-row{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0;background:#fff}.admin-row h3{margin:0 0 6px}.status{font-size:12px;font-weight:700;color:#805b00}.muted{color:var(--muted);font-size:12px}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr}.hero-card{display:none}.filters{grid-template-columns:repeat(2,1fr)}.listing-grid{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}}
+@media(max-width:520px){.nav{height:64px}.brand{font-size:16px}.nav .btn{padding:9px 11px;font-size:12px}.hero{padding:48px 0}.filters{grid-template-columns:1fr 1fr;padding:13px}.filter-actions{grid-column:1/-1}.filter-actions .btn{flex:1}.listing-grid{grid-template-columns:1fr}.photo{height:205px}.section-head{align-items:start;flex-direction:column}.cta{align-items:start;flex-direction:column}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#"><span class="logo">⌂</span><span>খাগড়াছড়ি ভূমি বাজার</span></a>
+<nav class="navlinks"><a href="#listings">জমি খুঁজুন</a><a href="#how">কীভাবে কাজ করে</a><a href="#contact">যোগাযোগ</a><a href="#" onclick="openAdmin();return false">অ্যাডমিন</a></nav>
+<button class="btn" onclick="openModal()">＋ বিজ্ঞাপন দিন</button>
+</div></header>
+<main>
+<div class="hero"><div class="wrap hero-grid">
+<div><span class="eyebrow">খাগড়াছড়ি জেলার জন্য বিশেষায়িত জমির বাজার</span><h1>আপনার এলাকার জমি<br>খুঁজুন সহজেই</h1><p>খাগড়াছড়ি জেলার ৯টি উপজেলার জমি ক্রয়-বিক্রয়ের বিজ্ঞাপন এক জায়গায়। পছন্দের এলাকা, জমির শ্রেণী, মূল্য ও পরিমাণ অনুযায়ী খুঁজে নিন।</p><a class="btn" href="#listings" style="background:#d9edc8;color:#174b35">জমি খুঁজে দেখুন ↓</a>
+<div class="stats"><div><b>৯টি</b><span>উপজেলা</span></div><div><b>সহজ ফিল্টার</b><span>মূল্য ও পরিমাণ</span></div><div><b>যাচাইকৃত</b><span>অ্যাডমিন অনুমোদন</span></div></div></div>
+<div class="hero-card"><strong>খাগড়াছড়ির জমি</strong><small>স্থানীয় জমির বিজ্ঞাপন, স্থানীয় মানুষের জন্য।</small><hr style="border:0;border-top:1px solid #ffffff40;margin:18px 0"><div style="font-size:14px">✓ উপজেলা অনুযায়ী খোঁজ<br>✓ শ্রেণী অনুযায়ী আলাদা তালিকা<br>✓ মূল্য ও জমির পরিমাণ ফিল্টার</div></div>
+</div></div>
+<section id="listings"><div class="wrap">
+<div class="section-head"><div><h2>জমির বিজ্ঞাপন</h2><p>আপনার প্রয়োজন অনুযায়ী জমি বাছাই করুন</p></div><span id="count" style="font-size:13px;color:#68766e">৩টি বিজ্ঞাপন</span></div>
+<div class="filters">
+<div class="field"><label>উপজেলা</label><select id="upazila"><option value="">সব উপজেলা</option><option>খাগড়াছড়ি সদর</option><option>দীঘিনালা</option><option>পানছড়ি</option><option>মাটিরাঙ্গা</option><option>রামগড়</option><option>মানিকছড়ি</option><option>মহালছড়ি</option><option>লক্ষ্মীছড়ি</option><option>গুইমারা</option></select></div>
+<div class="field"><label>জমির শ্রেণী</label><select id="category"><option value="">সব শ্রেণী</option><option>আবাসিক</option><option>কৃষি</option><option>বাণিজ্যিক</option><option>পাহাড়ি</option><option>বাগান</option><option>অন্যান্য</option></select></div>
+<div class="field"><label>সর্বনিম্ন মূল্য (টাকা)</label><input id="minPrice" type="number" min="0" placeholder="যেমন ৫০০০০"></div>
+<div class="field"><label>সর্বোচ্চ মূল্য (টাকা)</label><input id="maxPrice" type="number" min="0" placeholder="যেমন ২০০০০০০"></div>
+<div class="field"><label>সর্বনিম্ন জমি (শতক)</label><input id="minArea" type="number" min="0" placeholder="যেমন ৩"></div>
+<div class="field"><label>সর্বোচ্চ জমি (শতক)</label><input id="maxArea" type="number" min="0" placeholder="যেমন ২০"></div>
+<div class="field"><label>এলাকা / মৌজা</label><input id="keyword" placeholder="এলাকার নাম লিখুন"></div>
+<div class="filter-actions"><button class="btn" onclick="filterListings()">ফিল্টার করুন</button><button class="btn light" onclick="resetFilters()">রিসেট</button></div>
+</div>
+<div class="chips"><button class="chip active" onclick="quickCategory('',this)">সব জমি</button><button class="chip" onclick="quickCategory('আবাসিক',this)">আবাসিক</button><button class="chip" onclick="quickCategory('কৃষি',this)">কৃষি</button><button class="chip" onclick="quickCategory('বাণিজ্যিক',this)">বাণিজ্যিক</button><button class="chip" onclick="quickCategory('পাহাড়ি',this)">পাহাড়ি</button></div>
+<div class="listing-grid" id="listingGrid"></div>
+</div></section>
+<section id="how"><div class="wrap"><div class="section-head"><div><h2>যেভাবে কাজ করে</h2><p>সহজ তিনটি ধাপে জমি কেনা-বেচার বিজ্ঞাপন</p></div></div><div class="listing-grid">
+<div class="card"><div class="card-body"><div style="font-size:28px">📝</div><h3>১. বিজ্ঞাপন জমা দিন</h3><p class="location">জমির তথ্য, ছবি ও যোগাযোগের নম্বর দিয়ে ফর্ম পূরণ করুন।</p></div></div>
+<div class="card"><div class="card-body"><div style="font-size:28px">🔎</div><h3>২. যাচাই ও প্রকাশ</h3><p class="location">অ্যাডমিন তথ্য যাচাই করে বিজ্ঞাপন অনুমোদন করবেন।</p></div></div>
+<div class="card"><div class="card-body"><div style="font-size:28px">🤝</div><h3>৩. সরাসরি যোগাযোগ</h3><p class="location">আগ্রহী ক্রেতা বিক্রেতার সঙ্গে সরাসরি যোগাযোগ করবেন।</p></div></div>
+</div></div></section>
+<section><div class="wrap"><div class="cta"><div><h2>জমি বিক্রি করতে চান?</h2><p>খাগড়াছড়ি জেলার জমির বিজ্ঞাপন জমা দিন। যাচাইয়ের পর প্রকাশ করা হবে।</p></div><button class="btn" onclick="openModal()">বিজ্ঞাপন জমা দিন ＋</button></div></div></section>
+</main>
+<footer id="contact"><div class="wrap footer-grid"><div><div class="brand" style="color:white"><span class="logo" style="background:#d9edc8;color:#174b35">⌂</span>খাগড়াছড়ি ভূমি বাজার</div><p>খাগড়াছড়ি জেলার জমি ক্রয়-বিক্রয়ের স্থানীয় অনলাইন প্ল্যাটফর্ম।</p></div><div><b>গুরুত্বপূর্ণ</b><p>জমির কাগজপত্র, মালিকানা ও দখল সরেজমিনে যাচাই করে লেনদেন করুন।</p><div class="notice">© ২০২৬ খাগড়াছড়ি ভূমি বাজার · Supabase সংযুক্ত সংস্করণ</div></div></div></footer>
+<div class="modal" id="adminModal"><div class="modal-box"><div class="modal-head"><h2>অ্যাডমিন প্যানেল</h2><button class="close" onclick="closeAdmin()">✕</button></div><div id="adminLogin"><div class="form-note">শুধুমাত্র অনুমোদিত অ্যাডমিন প্রবেশ করতে পারবেন।</div><form id="adminLoginForm"><div class="field"><label>ইমেইল</label><input name="email" type="email" required autocomplete="username"></div><div class="field" style="margin-top:10px"><label>পাসওয়ার্ড</label><input name="password" type="password" required autocomplete="current-password"></div><button class="btn" style="width:100%;margin-top:14px">লগইন</button></form></div><div id="adminDashboard" hidden><div class="admin-tools"><button class="btn light" onclick="loadAdminAds()">রিফ্রেশ</button><button class="btn outline" onclick="adminLogout()">লগআউট</button></div><div id="adminAds"></div></div><p id="adminMessage" class="muted" aria-live="polite"></p></div></div>
+<div class="modal" id="adModal"><div class="modal-box"><div class="modal-head"><h2>জমির বিজ্ঞাপন জমা দিন</h2><button class="close" onclick="closeModal()">✕</button></div>
+<div class="form-note">শুধুমাত্র খাগড়াছড়ি জেলার জমির বিজ্ঞাপন গ্রহণ করা হবে। জমা দেওয়া বিজ্ঞাপন অনুমোদনের আগে প্রকাশিত হবে না।</div>
+<form id="adForm"><div class="form-grid">
+<div class="field"><label>জমির শিরোনাম *</label><input name="title" required placeholder="যেমন: দীঘিনালায় ৫ শতক জমি বিক্রয়"></div>
+<div class="field"><label>উপজেলা *</label><select name="upazila" required><option value="">নির্বাচন করুন</option><option>খাগড়াছড়ি সদর</option><option>দীঘিনালা</option><option>পানছড়ি</option><option>মাটিরাঙ্গা</option><option>রামগড়</option><option>মানিকছড়ি</option><option>মহালছড়ি</option><option>লক্ষ্মীছড়ি</option><option>গুইমারা</option></select></div>
+<div class="field"><label>জমির শ্রেণী *</label><select name="category" required><option value="">নির্বাচন করুন</option><option>আবাসিক</option><option>কৃষি</option><option>বাণিজ্যিক</option><option>পাহাড়ি</option><option>বাগান</option><option>অন্যান্য</option></select></div>
+<div class="field"><label>জমির পরিমাণ (শতক) *</label><input name="area" type="number" min="0.01" step="0.01" required></div>
+<div class="field"><label>মোট মূল্য (টাকা) *</label><input name="price" type="number" min="1" required></div>
+<div class="field"><label>এলাকা / মৌজা *</label><input name="location" required></div>
+<div class="field"><label>বিক্রেতার নাম *</label><input name="seller" required></div>
+<div class="field"><label>মোবাইল নম্বর *</label><input name="phone" type="tel" required placeholder="01XXXXXXXXX"></div>
+<div class="field full"><label>বিস্তারিত বিবরণ</label><textarea name="description" rows="3" placeholder="জমির অবস্থান, রাস্তা, কাগজপত্র ইত্যাদি"></textarea></div>
+<div class="field full"><label>জমির ছবি আপলোড (ঐচ্ছিক)</label><input name="photoFile" type="file" accept="image/jpeg,image/png,image/webp"><small class="muted">JPEG, PNG বা WebP ছবি দিন। সর্বোচ্চ ৫ MB।</small></div><div class="field full"><label>অথবা ছবির লিংক (ঐচ্ছিক)</label><input name="image" type="url" placeholder="https://..."></div>
+</div><p style="font-size:12px;color:#68766e">বিজ্ঞাপন জমা দেওয়ার পর অ্যাডমিন যাচাই করবেন। অনুমোদনের আগে এটি ওয়েবসাইটে প্রকাশ হবে না।</p><button class="btn" type="submit" style="width:100%">অনুমোদনের জন্য জমা দিন</button></form>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://ksipfqnszdziosletbsi.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtzaXBmcW5zemR6aW9zbGV0YnNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNTM1MjMsImV4cCI6MjExMTYyOTUyM30._Iza6lengXlJxpnCux_g85eJGp6OcfOE76jRPSmC8RI';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+let ads=[];
+const money=n=>"৳ "+Number(n).toLocaleString("en-IN");
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(items=ads){const grid=document.getElementById('listingGrid');document.getElementById('count').textContent=items.length+"টি বিজ্ঞাপন";if(!items.length){grid.innerHTML='<div class="empty">এখনো কোনো অনুমোদিত বিজ্ঞাপন নেই।<br>আপনি বিজ্ঞাপন জমা দিতে পারেন।</div>';return}
+grid.innerHTML=items.map(x=>`<article class="card"><div class="photo"><img src="${esc(x.image||'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80')}" alt="জমির ছবি" loading="lazy"><span class="tag">${esc(x.category)}</span></div><div class="card-body"><h3>${esc(x.title)}</h3><div class="location">⌖ ${esc(x.location)} · ${esc(x.upazila)}</div><div class="facts"><span>▧ ${Number(x.area)} শতক</span><span>▤ ${esc(x.category)} জমি</span></div><div class="price">${money(x.price)}</div><p class="location">${esc(x.description||'বিস্তারিত জানতে বিক্রেতার সঙ্গে যোগাযোগ করুন।')}</p></div><div class="card-foot"><span>বিক্রেতা: ${esc(x.seller||'স্থানীয় বিক্রেতা')}</span><a class="btn light" href="tel:${String(x.phone||'').replace(/[^0-9+]/g,'')}">কল করুন</a></div></article>`).join('')}
+async function loadAds(){const {data,error}=await db.from('land_ads').select('id,title,upazila,category,area,price,location,seller,phone,description,image,created_at').eq('status','approved').order('created_at',{ascending:false});if(error){console.error(error);document.getElementById('listingGrid').innerHTML='<div class="empty">বিজ্ঞাপন লোড করা যাচ্ছে না। ডেটাবেস সেটআপ সম্পন্ন হয়েছে কি না দেখুন।</div>';return}ads=data||[];filterListings()}
+function filterListings(){let u=document.getElementById('upazila').value,c=document.getElementById('category').value,minP=+document.getElementById('minPrice').value||0,maxP=+document.getElementById('maxPrice').value||Infinity,minA=+document.getElementById('minArea').value||0,maxA=+document.getElementById('maxArea').value||Infinity,k=document.getElementById('keyword').value.toLowerCase();render(ads.filter(x=>(!u||x.upazila===u)&&(!c||x.category===c)&&Number(x.price)>=minP&&Number(x.price)<=maxP&&Number(x.area)>=minA&&Number(x.area)<=maxA&&(!k||(x.location+x.title).toLowerCase().includes(k))))}
+function resetFilters(){['upazila','category','minPrice','maxPrice','minArea','maxArea','keyword'].forEach(id=>document.getElementById(id).value='');document.querySelectorAll('.chip').forEach((x,i)=>x.classList.toggle('active',i===0));render()}
+function quickCategory(c,el){document.getElementById('category').value=c;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));el.classList.add('active');filterListings()}
+function openModal(){document.getElementById('adModal').classList.add('show')}function closeModal(){document.getElementById('adModal').classList.remove('show')}
+document.getElementById('adForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const f=new FormData(e.target),v=Object.fromEntries(f.entries());
+ const btn=e.target.querySelector('button[type="submit"]');
+ const photo=f.get('photoFile');
+ btn.disabled=true;btn.textContent='জমা হচ্ছে...';
+ try{
+  let image=(v.image||'').trim()||null;
+  if(photo && photo.size){
+   if(!['image/jpeg','image/png','image/webp'].includes(photo.type)) throw new Error('শুধু JPEG, PNG বা WebP ছবি আপলোড করা যাবে।');
+   if(photo.size>5*1024*1024) throw new Error('ছবির আকার ৫ MB-এর বেশি হতে পারবে না।');
+   const ext=photo.type==='image/png'?'png':photo.type==='image/webp'?'webp':'jpg';
+   const path='ads/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
+   const {error:uploadError}=await db.storage.from('land-images').upload(path,photo,{cacheControl:'3600',upsert:false,contentType:photo.type});
+   if(uploadError) throw uploadError;
+   const {data:publicData}=db.storage.from('land-images').getPublicUrl(path);
+   image=publicData.publicUrl;
+  }
+  const payload={title:v.title.trim(),upazila:v.upazila,category:v.category,area:Number(v.area),price:Number(v.price),location:v.location.trim(),seller:v.seller.trim(),phone:v.phone.trim(),description:(v.description||'').trim(),image,status:'pending',district:'খাগড়াছড়ি'};
+  const {error}=await db.from('land_ads').insert(payload);
+  if(error) throw error;
+  closeModal();e.target.reset();
+  alert('বিজ্ঞাপন জমা হয়েছে। অ্যাডমিন অনুমোদনের পর ওয়েবসাইটে দেখা যাবে।');
+ }catch(error){
+  alert('বিজ্ঞাপন জমা হয়নি: '+(error.message||'অজানা সমস্যা'));
+ }finally{
+  btn.disabled=false;btn.textContent='অনুমোদনের জন্য জমা দিন';
+ }
+});
+function openAdmin(){document.getElementById('adminModal').classList.add('show');refreshAdminView()}function closeAdmin(){document.getElementById('adminModal').classList.remove('show')}
+async function refreshAdminView(){const {data:{session}}=await db.auth.getSession();document.getElementById('adminLogin').hidden=!!session;document.getElementById('adminDashboard').hidden=!session;if(session)loadAdminAds()}
+document.getElementById('adminLoginForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target);const {error}=await db.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});document.getElementById('adminMessage').textContent=error?'লগইন হয়নি: '+error.message:'লগইন সফল';if(!error)refreshAdminView()});
+async function adminLogout(){await db.auth.signOut();document.getElementById('adminAds').innerHTML='';document.getElementById('adminMessage').textContent='লগআউট হয়েছে';refreshAdminView()}
+async function loadAdminAds(){const box=document.getElementById('adminAds');box.innerHTML='লোড হচ্ছে...';const {data,error}=await db.from('land_ads').select('*').order('created_at',{ascending:false});if(error){box.textContent='তথ্য আনা যায়নি: '+error.message;return}if(!data.length){box.textContent='কোনো বিজ্ঞাপন নেই।';return}box.innerHTML=data.map(x=>`<div class="admin-row"><h3>${esc(x.title)}</h3><div class="muted">${esc(x.upazila)} · ${esc(x.category)} · ${x.area} শতক · ${money(x.price)}</div><div class="muted">${esc(x.seller)} · ${esc(x.phone)} · ${esc(x.location)}</div><p>${esc(x.description||'')}</p><div class="status">অবস্থা: ${x.status==='approved'?'অনুমোদিত':x.status==='rejected'?'বাতিল':'অপেক্ষমাণ'}</div><div class="admin-tools">${x.status!=='approved'?`<button class="btn" onclick="setAdStatus('${x.id}','approved')">অনুমোদন</button>`:''}${x.status!=='rejected'?`<button class="btn light" onclick="setAdStatus('${x.id}','rejected')">বাতিল</button>`:''}<button class="btn outline" onclick="deleteAd('${x.id}')">মুছে ফেলুন</button></div></div>`).join('')}
+async function setAdStatus(id,status){const {error}=await db.from('land_ads').update({status}).eq('id',id);if(error){alert('পরিবর্তন করা যায়নি: '+error.message);return}loadAdminAds();loadAds()}
+async function deleteAd(id){if(!confirm('এই বিজ্ঞাপনটি স্থায়ীভাবে মুছে ফেলবেন?'))return;const {error}=await db.from('land_ads').delete().eq('id',id);if(error){alert('মুছে ফেলা যায়নি: '+error.message);return}loadAdminAds();loadAds()}
+db.auth.onAuthStateChange((_event,session)=>{if(!session){document.getElementById('adminDashboard').hidden=true;document.getElementById('adminLogin').hidden=false}});
+loadAds();
+</script>
+</body></html>
